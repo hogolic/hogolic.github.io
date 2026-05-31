@@ -1,0 +1,21 @@
+node_modules/
+package-lock.json
+.DS_Store
+Thumbs.db
+
+# Raw large images — only commit optimized versions
+tupian/*.jpg
+tupian/*.mp4
+tupian/xin/
+!tupian/optimized/
+
+# IDE & config
+.idea/
+.claude/
+out/
+
+# Unrelated projects
+snakegame/
+cohere/
+DESIGN.md
+index - 副本.html
