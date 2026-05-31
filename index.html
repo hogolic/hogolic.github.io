@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=Inter:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <style>
 /* ============================================================
    Cohere-Inspired Photography Portfolio
@@ -82,93 +84,8 @@ body {
 }
 
 /* ============================================================
-   ANIMATION SYSTEM
+   ANIMATION SYSTEM — powered by GSAP + ScrollTrigger
    ============================================================ */
-
-/* Keyframes */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(40px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-@keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.92); }
-  to   { opacity: 1; transform: scale(1); }
-}
-
-@keyframes slideInLeft {
-  from { opacity: 0; transform: translateX(-40px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes slideInRight {
-  from { opacity: 0; transform: translateX(40px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes heroReveal {
-  0%   { opacity: 0; transform: translateY(24px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-8px); }
-}
-
-@keyframes shimmer {
-  0%   { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-/* Reveal base — hidden until triggered */
-.reveal {
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
-.reveal.revealed {
-  animation: fadeInUp 0.8s var(--ease-out-expo) forwards;
-}
-
-.reveal-fade.revealed {
-  animation: fadeIn 0.9s var(--ease-out-quart) forwards;
-}
-
-.reveal-scale.revealed {
-  animation: scaleIn 0.7s var(--ease-out-expo) forwards;
-}
-
-.reveal-left.revealed {
-  animation: slideInLeft 0.8s var(--ease-out-expo) forwards;
-}
-
-.reveal-right.revealed {
-  animation: slideInRight 0.8s var(--ease-out-expo) forwards;
-}
-
-/* Stagger delays */
-.delay-1  { animation-delay: 0.05s !important; }
-.delay-2  { animation-delay: 0.12s !important; }
-.delay-3  { animation-delay: 0.19s !important; }
-.delay-4  { animation-delay: 0.26s !important; }
-.delay-5  { animation-delay: 0.33s !important; }
-.delay-6  { animation-delay: 0.40s !important; }
-.delay-7  { animation-delay: 0.47s !important; }
-.delay-8  { animation-delay: 0.54s !important; }
-.delay-9  { animation-delay: 0.61s !important; }
-.delay-10 { animation-delay: 0.68s !important; }
-
-/* Hero staggered text — no scroll needed, triggers on load */
-.hero-animate {
-  opacity: 0;
-  animation: heroReveal 0.9s var(--ease-out-expo) forwards;
-}
 
 /* --- TYPOGRAPHY --- */
 h1, h2, h3, h4 { font-weight: 400; }
@@ -710,8 +627,10 @@ h1, h2, h3, h4 { font-weight: 400; }
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
 .gallery-item {
@@ -966,7 +885,7 @@ h1, h2, h3, h4 { font-weight: 400; }
   .bio-image-card { aspect-ratio: 3 / 4; }
   .feature-band-inner { grid-template-columns: 1fr; gap: 48px; }
 
-  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); max-width: 100%; }
   .gallery-item.featured { grid-column: span 2; }
 
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
@@ -991,8 +910,8 @@ h1, h2, h3, h4 { font-weight: 400; }
   .section-heading { font-size: 28px; }
   .card-heading { font-size: 24px; }
 
-  .gallery-grid { grid-template-columns: 1fr; }
-  .gallery-item.featured { grid-column: span 1; grid-row: span 1; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 100%; }
+  .gallery-item.featured { grid-column: span 2; }
 
   .bio-stats { gap: 24px; }
   .bio-stat-number { font-size: 36px; }
@@ -1053,8 +972,8 @@ h1, h2, h3, h4 { font-weight: 400; }
 <section class="bio-section" id="about">
   <div class="container">
     <div class="bio-grid">
-      <div class="bio-image-card reveal reveal-left" onclick="openLightbox('tupian/sucai.jpg')">
-        <img src="tupian/sucai.jpg" alt="黎睿宸的相机">
+      <div class="bio-image-card reveal reveal-left" onclick="openLightbox('tupian/optimized/sucai.jpg')">
+        <img src="tupian/optimized/sucai.jpg" alt="黎睿宸的相机">
       </div>
       <div class="bio-content reveal reveal-right">
         <span class="mono-label">About the Photographer</span>
@@ -1145,8 +1064,8 @@ h1, h2, h3, h4 { font-weight: 400; }
             联系我 →
           </a>
       </div>
-      <div class="feature-band-media reveal reveal-scale delay-3" onclick="openLightbox('tupian/1%20(4).jpg')" style="cursor:pointer;">
-        <img src="tupian/1%20(4).jpg" alt="摄影作品" loading="lazy">
+      <div class="feature-band-media reveal reveal-scale delay-3" onclick="openLightbox('tupian/optimized/1_4.jpg')" style="cursor:pointer;">
+        <img src="tupian/optimized/1_4.jpg" alt="摄影作品" loading="lazy">
       </div>
     </div>
   </div>
@@ -1213,37 +1132,37 @@ h1, h2, h3, h4 { font-weight: 400; }
 
 var GALLERY_DATA = [
   {
-    src: 'tupian/1%20(1).jpg',
+    src: 'tupian/optimized/1_1.jpg',
     title: 'Featured Work',
     category: '风光',
     featured: true
   },
   {
-    src: 'tupian/1%20(2).jpg',
+    src: 'tupian/optimized/1_2.jpg',
     title: '城市光影',
     category: '街拍',
     featured: false
   },
   {
-    src: 'tupian/1%20(3).jpg',
+    src: 'tupian/optimized/1_3.jpg',
     title: '自然呼吸',
     category: '风光',
     featured: false
   },
   {
-    src: 'tupian/1%20(4).jpg',
+    src: 'tupian/optimized/1_4.jpg',
     title: '街角故事',
     category: '街拍',
     featured: false
   },
   {
-    src: 'tupian/1%20(5).jpg',
+    src: 'tupian/optimized/1_5.jpg',
     title: '暮色时分',
     category: '风光',
     featured: false
   },
   {
-    src: 'tupian/1%20(6).jpg',
+    src: 'tupian/optimized/1_6.jpg',
     title: '人间烟火',
     category: '街拍',
     featured: false
@@ -1298,10 +1217,9 @@ function renderGallery(category) {
     ? GALLERY_DATA
     : GALLERY_DATA.filter(function(img) { return img.category === category; });
 
-  grid.innerHTML = filtered.map(function(img, i) {
+  grid.innerHTML = filtered.map(function(img) {
     var featuredClass = img.featured ? ' featured' : '';
-    var delayClass = ' delay-' + ((i % 10) + 1);
-    return '<div class="gallery-item' + featuredClass + ' reveal reveal-scale' + delayClass + '" onclick="openLightbox(\'' + img.src + '\')">' +
+    return '<div class="gallery-item' + featuredClass + '" onclick="openLightbox(\'' + img.src + '\')">' +
       '<img src="' + img.src + '" alt="' + img.title + '" loading="lazy">' +
       '<div class="gallery-item-overlay">' +
         '<span class="caption">' + img.title + '</span>' +
@@ -1309,8 +1227,8 @@ function renderGallery(category) {
     '</div>';
   }).join('');
 
-  // Re-observe newly rendered items
-  observeElements();
+  // Refresh GSAP animations for new items
+  setTimeout(refreshGSAP, 100);
 }
 
 // ============================================================
@@ -1384,51 +1302,148 @@ function renderFilters() {
 }
 
 // ============================================================
-// Intersection Observer — scroll-triggered animations
+// GSAP + ScrollTrigger — all scroll animations
 // ============================================================
 
-var observerOptions = { threshold: 0.15, rootMargin: '0px 0px -40px 0px' };
+gsap.registerPlugin(ScrollTrigger);
 
-var observer = new IntersectionObserver(function(entries) {
-  entries.forEach(function(entry) {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('revealed');
-      observer.unobserve(entry.target);
-    }
-  });
-}, observerOptions);
+// --- Hero entrance (immediate staggered reveal) ---
+var heroTL = gsap.timeline({ defaults: { ease: 'expo.out', duration: 0.9 } });
+heroTL.from('.hero-tag',       { opacity: 0, y: 20 })
+       .from('.chinese-name',  { opacity: 0, y: 28 }, '-=0.6')
+       .from('.english-sub',   { opacity: 0, y: 20 }, '-=0.55')
+       .from('.hero-subtitle', { opacity: 0, y: 16 }, '-=0.5')
+       .from('.hero-cta-row',  { opacity: 0, y: 12 }, '-=0.45');
 
-function observeElements() {
-  document.querySelectorAll('.reveal:not(.revealed)').forEach(function(el) {
-    observer.observe(el);
-  });
-}
+// --- Hero video parallax ---
+gsap.to('.hero-video', {
+  y: '10%', ease: 'none',
+  scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1.2 }
+});
 
-// Initial observe
-observeElements();
-
-// ============================================================
-// Nav scroll effect — transparent → opaque
-// ============================================================
-
+// --- Nav scroll — transparent to opaque (scrub) ---
 var nav = document.querySelector('.nav');
-var hero = document.querySelector('.hero');
-
-window.addEventListener('scroll', function() {
-  var heroHeight = hero.offsetHeight;
-  var scrollY = window.scrollY;
-  var progress = Math.min(scrollY / heroHeight, 1);
-
-  if (progress > 0.05) {
-    nav.classList.add('scrolled');
-    nav.style.background = 'rgba(255, 255, 255, ' + (0.94 * Math.min(progress * 2.5, 1)) + ')';
-    nav.style.backdropFilter = 'blur(' + (16 * Math.min(progress * 2.5, 1)) + 'px)';
-  } else {
-    nav.classList.remove('scrolled');
-    nav.style.background = 'rgba(255, 255, 255, 0)';
-    nav.style.backdropFilter = 'blur(0px)';
+ScrollTrigger.create({
+  trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1,
+  onUpdate: function(self) {
+    var p = self.progress;
+    if (p > 0.02) {
+      nav.classList.add('scrolled');
+      nav.style.background = 'rgba(255,255,255,' + Math.min(p * 3, 0.94) + ')';
+      nav.style.backdropFilter = 'blur(' + Math.min(p * 40, 16) + 'px)';
+    } else {
+      nav.classList.remove('scrolled');
+      nav.style.background = 'rgba(255,255,255,0)';
+      nav.style.backdropFilter = 'blur(0px)';
+    }
   }
-}, { passive: true });
+});
+
+// --- Bio section ---
+gsap.from('.bio-image-card', {
+  scrollTrigger: { trigger: '.bio-image-card', start: 'top 82%', once: true },
+  opacity: 0, x: -60, duration: 1, ease: 'power3.out'
+});
+gsap.from('.bio-content', {
+  scrollTrigger: { trigger: '.bio-content', start: 'top 82%', once: true },
+  opacity: 0, x: 60, duration: 1, ease: 'power3.out'
+});
+
+// --- Bio stats pop ---
+gsap.from('.bio-stat-number', {
+  scrollTrigger: { trigger: '.bio-stats', start: 'top 88%', once: true },
+  opacity: 0, scale: 0.3, duration: 0.7, stagger: 0.1, ease: 'back.out(2)'
+});
+
+// --- Bio card floating loop ---
+gsap.to('.bio-image-card', {
+  y: -10, duration: 3, repeat: -1, yoyo: true, ease: 'sine.inOut'
+});
+
+// --- Leica cards ---
+gsap.from('.leica-card', {
+  scrollTrigger: { trigger: '.leica-grid', start: 'top 85%', once: true },
+  opacity: 0, y: 40, scale: 0.88, duration: 0.7, stagger: 0.1, ease: 'power3.out'
+});
+
+// --- Leica label ---
+gsap.from('.leica-strip .mono-label', {
+  scrollTrigger: { trigger: '.leica-strip', start: 'top 90%', once: true },
+  opacity: 0, y: 16, duration: 0.6, ease: 'power3.out'
+});
+
+// --- Gallery header ---
+gsap.from('.gallery-title-label', {
+  scrollTrigger: { trigger: '.gallery-header', start: 'top 85%', once: true },
+  opacity: 0, y: 24, duration: 0.7, ease: 'power3.out'
+});
+
+// --- Gallery items (re-callable on filter change) ---
+var galleryST = [];
+function animateGallery() {
+  galleryST.forEach(function(st) { st.kill(); });
+  galleryST = [];
+
+  var items = document.querySelectorAll('.gallery-item');
+  if (!items.length) return;
+
+  // Check if gallery is already visible
+  var grid = document.getElementById('galleryGrid');
+  var gridTop = grid.getBoundingClientRect().top;
+  var alreadyVisible = gridTop < window.innerHeight - 100;
+
+  if (alreadyVisible) {
+    // Animate immediately
+    gsap.fromTo(items,
+      { opacity: 0, y: 36, scale: 0.94 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.55, stagger: 0.06, ease: 'expo.out', overwrite: 'auto' }
+    );
+  } else {
+    // Animate on scroll enter
+    gsap.set(items, { opacity: 0, y: 36, scale: 0.94 });
+    var st = ScrollTrigger.create({
+      trigger: '.gallery-grid',
+      start: 'top 88%',
+      once: true,
+      onEnter: function() {
+        gsap.to(items, {
+          opacity: 1, y: 0, scale: 1,
+          duration: 0.55, stagger: 0.06, ease: 'expo.out', overwrite: 'auto'
+        });
+      }
+    });
+    galleryST.push(st);
+  }
+}
+animateGallery();
+
+// --- Feature band ---
+gsap.from('.feature-band-content', {
+  scrollTrigger: { trigger: '.feature-band', start: 'top 78%', once: true },
+  opacity: 0, x: -60, duration: 1, ease: 'power3.out'
+});
+gsap.from('.feature-band-media', {
+  scrollTrigger: { trigger: '.feature-band', start: 'top 78%', once: true },
+  opacity: 0, scale: 0.92, duration: 0.8, ease: 'power3.out'
+});
+
+// --- Feature band image parallax ---
+gsap.to('.feature-band-media img', {
+  y: '-8%', ease: 'none',
+  scrollTrigger: { trigger: '.feature-band', start: 'top bottom', end: 'bottom top', scrub: 1 }
+});
+
+// --- Footer ---
+gsap.from('.footer-grid', {
+  scrollTrigger: { trigger: '.footer', start: 'top 88%', once: true },
+  opacity: 0, y: 40, duration: 0.8, ease: 'power3.out'
+});
+
+// --- Refresh after gallery filter ---
+function refreshGSAP() {
+  ScrollTrigger.refresh();
+  animateGallery();
+}
 
 // ============================================================
 // Audio toggle
@@ -1438,11 +1453,8 @@ var audio = document.getElementById('bgMusic');
 var toggle = document.getElementById('audioToggle');
 var isMuted = false;
 
-// Try to autoplay — browsers may block, so we attempt on first user interaction
 document.addEventListener('click', function tryPlay() {
-  if (audio.paused) {
-    audio.play().catch(function() {});
-  }
+  if (audio.paused) { audio.play().catch(function() {}); }
 }, { once: true });
 
 toggle.addEventListener('click', function(e) {
