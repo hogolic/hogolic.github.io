@@ -1,10 +1,11 @@
 {
-  "name": "gongzuojian",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "hogolic-personal-site",
+  "version": "2.0.0",
+  "private": true,
+  "description": "诚汆黎予·黎睿宸的个人主页",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "python -m http.server 4286 --bind 127.0.0.1",
+    "test": "node --check site.js && node --check orbit.js && node --check motion.js && node tests/content.cjs"
   },
   "keywords": [],
   "author": "",

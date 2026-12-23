@@ -1,1481 +1,168 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>黎睿宸 · 光影捕捉师</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=Inter:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<style>
-/* ============================================================
-   Cohere-Inspired Photography Portfolio
-   Design System: Cohere 2026 Web
-   ============================================================ */
-
-/* --- RESET & BASE --- */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-  /* Cohere color tokens */
-  --color-primary: #17171c;
-  --color-black: #000000;
-  --color-ink: #212121;
-  --color-deep-green: #003c33;
-  --color-dark-navy: #071829;
-  --color-canvas: #ffffff;
-  --color-soft-stone: #eeece7;
-  --color-pale-green: #edfce9;
-  --color-pale-blue: #f1f5ff;
-  --color-hairline: #d9d9dd;
-  --color-border-light: #e5e7eb;
-  --color-card-border: #f2f2f2;
-  --color-muted: #93939f;
-  --color-slate: #75758a;
-  --color-body-muted: #616161;
-  --color-action-blue: #1863dc;
-  --color-coral: #ff7759;
-  --color-coral-soft: #ffad9b;
-  --color-on-primary: #ffffff;
-  --color-on-dark: #ffffff;
-
-  /* Typography — using fallbacks: Space Grotesk → Inter → system-ui */
-  --font-display: 'Space Grotesk', 'Inter', 'Noto Serif SC', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'Inter', 'Noto Serif SC', Arial, ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Space Grotesk', 'Inter', Arial, ui-sans-serif, system-ui, sans-serif;
-  --font-chinese-display: 'Noto Serif SC', 'Space Grotesk', 'Inter', serif;
-
-  /* Radius scale */
-  --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --radius-xl: 30px;
-  --radius-pill: 32px;
-  --radius-full: 9999px;
-
-  /* Spacing */
-  --space-section: 80px;
-
-  /* Animation easing */
-  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
-  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-html { scroll-behavior: smooth; }
-
-/* Hide scrollbar */
-html::-webkit-scrollbar { display: none; }
-html { -ms-overflow-style: none; scrollbar-width: none; }
-
-body {
-  font-family: var(--font-body);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: var(--color-ink);
-  background: var(--color-canvas);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-}
-
-/* ============================================================
-   ANIMATION SYSTEM — powered by GSAP + ScrollTrigger
-   ============================================================ */
-
-/* --- TYPOGRAPHY --- */
-h1, h2, h3, h4 { font-weight: 400; }
-
-.hero-display {
-  font-family: var(--font-display);
-  font-size: 96px;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -1.92px;
-}
-
-.section-heading {
-  font-family: var(--font-display);
-  font-size: 48px;
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.48px;
-}
-
-.card-heading {
-  font-family: var(--font-display);
-  font-size: 32px;
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.32px;
-}
-
-.feature-heading {
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 400;
-  line-height: 1.3;
-}
-
-.body-large {
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 1.4;
-}
-
-.body-text {
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.5;
-}
-
-.caption {
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.4;
-  color: var(--color-muted);
-}
-
-.mono-label {
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: 0.28px;
-  text-transform: uppercase;
-  color: var(--color-muted);
-}
-
-.micro {
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.4;
-}
-
-/* --- LAYOUT --- */
-.container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 32px;
-}
-
-.section { padding: var(--space-section) 0; }
-
-/* --- NAVIGATION --- */
-.nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  height: 64px;
-  background: rgba(255, 255, 255, 0);
-  backdrop-filter: blur(0px);
-  -webkit-backdrop-filter: blur(0px);
-  border-bottom: 1px solid transparent;
-  display: flex;
-  align-items: center;
-  transition: background 0.4s var(--ease-out-quart), backdrop-filter 0.4s var(--ease-out-quart), border-color 0.4s var(--ease-out-quart);
-}
-
-.nav.scrolled {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--color-hairline);
-  box-shadow: 0 1px 0 var(--color-hairline), 0 4px 20px rgba(0,0,0,0.05);
-}
-
-.nav-inner {
-  max-width: 1280px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 0 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.nav-logo {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 400;
-  color: #ffffff;
-  text-decoration: none;
-  letter-spacing: -0.36px;
-  transition: color 0.4s var(--ease-out-quart);
-}
-
-.nav.scrolled .nav-logo { color: var(--color-primary); }
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  list-style: none;
-}
-
-.nav-links a {
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 400;
-  color: rgba(255,255,255,0.75);
-  text-decoration: none;
-  transition: color 0.4s var(--ease-out-quart);
-  position: relative;
-}
-
-.nav.scrolled .nav-links a { color: var(--color-body-muted); }
-
-.nav-links a::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: #ffffff;
-  transition: width 0.2s ease, background 0.4s var(--ease-out-quart);
-}
-
-.nav.scrolled .nav-links a::after { background: var(--color-primary); }
-
-.nav-links a:hover { color: #ffffff; }
-.nav.scrolled .nav-links a:hover { color: var(--color-primary); }
-.nav-links a:hover::after { width: 100%; }
-
-/* --- AUDIO TOGGLE --- */
-.audio-toggle {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 150;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid var(--color-hairline);
-  background: rgba(255,255,255,0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: var(--color-ink);
-  font-size: 18px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-}
-
-.audio-toggle:hover {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  border-color: var(--color-primary);
-}
-
-.audio-toggle.muted .audio-icon-on { display: none; }
-.audio-toggle.muted .audio-icon-off { display: inline !important; opacity: 0.4; }
-.audio-toggle:not(.muted) .audio-icon-on { display: inline; }
-.audio-toggle:not(.muted) .audio-icon-off { display: none; }
-
-/* --- BUTTONS --- */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.71;
-  padding: 12px 24px;
-  border-radius: var(--radius-pill);
-  border: none;
-  cursor: pointer;
-  text-decoration: none;
-  transition: background 0.2s ease, transform 0.15s ease;
-}
-
-.btn-primary {
-  transition: background 0.25s var(--ease-out-quart), transform 0.25s var(--ease-out-quart), box-shadow 0.25s var(--ease-out-quart);
-}
-
-.btn-primary:hover {
-  background: var(--color-black);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(0,0,0,0.15);
-}
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  color: var(--color-ink);
-  font-family: var(--font-body);
-  font-size: 16px;
-  font-weight: 400;
-  text-decoration: none;
-  border-bottom: 1px solid var(--color-ink);
-  padding-bottom: 2px;
-  transition: opacity 0.25s var(--ease-out-quart), gap 0.25s var(--ease-out-quart);
-}
-
-.btn-secondary:hover { opacity: 0.7; }
-
-.btn-pill-outline {
-  display: inline-flex;
-  align-items: center;
-  background: transparent;
-  color: var(--color-primary);
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 500;
-  padding: 6px 12px;
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-xl);
-  cursor: pointer;
-  text-decoration: none;
-  transition: all 0.3s var(--ease-out-quart);
-}
-
-.btn-pill-outline:hover {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-/* --- HERO --- */
-.hero {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  overflow: hidden;
-}
-
-/* Video background */
-.hero-video-wrapper {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.hero-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.hero-video-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(0,0,0,0.55) 0%,
-    rgba(0,0,0,0.35) 40%,
-    rgba(0,0,0,0.55) 100%
-  );
-}
-
-/* Hero content above video */
-.hero > .container {
-  position: relative;
-  z-index: 1;
-  padding-top: 64px;
-  padding-bottom: 40px;
-}
-
-.hero .chinese-name { color: var(--color-coral); }
-.hero .english-sub { color: rgba(255,255,255,0.65); }
-.hero .hero-subtitle { color: rgba(255,255,255,0.75); }
-.hero .hero-tag { color: var(--color-coral-soft); }
-.hero .btn-secondary { color: #ffffff; border-bottom-color: rgba(255,255,255,0.6); }
-.hero .btn-secondary:hover { opacity: 0.8; }
-
-.hero-tag {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 0.28px;
-  text-transform: uppercase;
-  color: var(--color-coral);
-  margin-bottom: 24px;
-}
-
-.hero-headline {
-  max-width: 900px;
-  margin: 0 auto 16px;
-}
-
-.hero-headline .chinese-name {
-  font-family: var(--font-chinese-display);
-  font-size: 88px;
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -1.76px;
-  color: var(--color-primary);
-  display: block;
-}
-
-.hero-headline .english-sub {
-  font-family: var(--font-display);
-  font-size: 48px;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.96px;
-  color: var(--color-muted);
-  display: block;
-  margin-top: 8px;
-}
-
-.hero-subtitle {
-  max-width: 560px;
-  margin: 24px auto 40px;
-  font-size: 18px;
-  line-height: 1.5;
-  color: var(--color-body-muted);
-}
-
-.hero-cta-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
-  margin-bottom: 64px;
-}
-
-/* Hero media card — Cohere hero-photo-card */
-.hero-media {
-  max-width: 1040px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1.4fr 0.9fr;
-  gap: 24px;
-}
-
-.hero-card {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--color-soft-stone);
-  position: relative;
-  cursor: pointer;
-}
-
-.hero-card:first-child { aspect-ratio: 16 / 10; }
-.hero-card:last-child { aspect-ratio: 3 / 4; }
-
-.hero-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.6s ease;
-}
-
-.hero-card:hover img { transform: scale(1.03); }
-
-/* --- BIO SECTION (soft stone band) --- */
-.bio-section {
-  background: var(--color-soft-stone);
-  padding: var(--space-section) 0;
-}
-
-.bio-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
-  align-items: center;
-}
-
-.bio-image-card {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  background: var(--color-canvas);
-  position: relative;
-  animation: floatSlow 6s var(--ease-in-out) infinite;
-  cursor: pointer;
-}
-
-.bio-image-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.6s var(--ease-out-expo);
-}
-
-.bio-image-card:hover img { transform: scale(1.04); }
-
-.bio-content .mono-label {
-  margin-bottom: 16px;
-  color: var(--color-coral);
-}
-
-.bio-content .section-heading {
-  margin-bottom: 24px;
-}
-
-.bio-quote {
-  font-family: var(--font-chinese-display);
-  font-size: 24px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: var(--color-ink);
-  margin-bottom: 16px;
-}
-
-.bio-content .body-large {
-  color: var(--color-body-muted);
-  margin-bottom: 32px;
-}
-
-.bio-stats {
-  display: flex;
-  gap: 48px;
-  padding-top: 24px;
-  border-top: 1px solid var(--color-hairline);
-}
-
-.bio-stat-number {
-  font-family: var(--font-display);
-  font-size: 48px;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.96px;
-  color: var(--color-primary);
-}
-
-.bio-stat-label {
-  font-size: 14px;
-  color: var(--color-muted);
-  margin-top: 4px;
-}
-
-/* Leica humanistic photo strip */
-.leica-strip {
-  margin-top: 64px;
-  padding-top: 48px;
-  border-top: 1px solid var(--color-hairline);
-}
-
-.leica-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-}
-
-.leica-card {
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  background: var(--color-canvas);
-  transition: transform 0.4s var(--ease-out-quart), box-shadow 0.4s var(--ease-out-quart);
-  cursor: pointer;
-}
-
-.leica-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 28px rgba(0,0,0,0.08);
-}
-
-.leica-card img {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.7s var(--ease-out-expo);
-}
-
-.leica-card:hover img { transform: scale(1.06); }
-
-.leica-card-label {
-  padding: 10px 12px;
-  text-align: center;
-  font-size: 12px;
-  color: var(--color-body-muted);
-}
-
-/* --- GALLERY --- */
-.gallery-section {
-  background: var(--color-canvas);
-  padding: var(--space-section) 0;
-}
-
-.gallery-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  margin-bottom: 48px;
-}
-
-.gallery-header .mono-label {
-  color: var(--color-coral);
-  margin-bottom: 12px;
-}
-
-.gallery-filters {
-  display: flex;
-  gap: 8px;
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-.gallery-item {
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  background: var(--color-soft-stone);
-  cursor: pointer;
-  position: relative;
-  transition: transform 0.4s var(--ease-out-quart), box-shadow 0.4s var(--ease-out-quart);
-}
-
-.gallery-item:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 32px rgba(0,0,0,0.1);
-}
-
-.gallery-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  aspect-ratio: 4 / 3;
-  transition: transform 0.7s var(--ease-out-expo);
-}
-
-.gallery-item:hover img { transform: scale(1.06); }
-
-.gallery-item.featured {
-  grid-column: span 2;
-  grid-row: span 2;
-  border-radius: var(--radius-lg);
-}
-
-.gallery-item.featured img { aspect-ratio: auto; }
-
-.gallery-item-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 60%);
-  opacity: 0;
-  transition: opacity 0.4s var(--ease-out-quart);
-  display: flex;
-  align-items: flex-end;
-  padding: 24px;
-}
-
-.gallery-item:hover .gallery-item-overlay { opacity: 1; }
-
-.gallery-item-overlay .caption {
-  color: #ffffff;
-}
-
-/* --- FEATURE BAND (deep green) --- */
-.feature-band {
-  background: var(--color-deep-green);
-  color: var(--color-on-dark);
-  padding: calc(var(--space-section) + 20px) 0;
-}
-
-.feature-band-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
-}
-
-.feature-band-content .mono-label {
-  color: var(--color-coral-soft);
-  margin-bottom: 16px;
-}
-
-.feature-band-content .section-heading {
-  margin-bottom: 24px;
-}
-
-.feature-band-content .body-large {
-  color: rgba(255,255,255,0.7);
-  margin-bottom: 32px;
-}
-
-.feature-band-media {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background: rgba(255,255,255,0.05);
-}
-
-.feature-band-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* --- FOOTER --- */
-.footer {
-  background: var(--color-primary);
-  color: var(--color-on-dark);
-  padding: 64px 0 32px;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 48px;
-  margin-bottom: 64px;
-}
-
-.footer-brand .nav-logo {
-  color: var(--color-on-dark);
-  font-size: 20px;
-  margin-bottom: 12px;
-  display: block;
-}
-
-.footer-brand .body-text {
-  color: var(--color-muted);
-}
-
-.footer-col h4 {
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 0.28px;
-  text-transform: uppercase;
-  color: var(--color-on-dark);
-  margin-bottom: 16px;
-}
-
-.footer-col ul {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.footer-col a {
-  font-size: 14px;
-  color: var(--color-muted);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.footer-col a:hover { color: var(--color-on-dark); }
-
-.footer-bottom {
-  padding-top: 24px;
-  border-top: 1px solid rgba(255,255,255,0.1);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.footer-bottom .caption {
-  color: var(--color-muted);
-}
-
-/* --- LIGHTBOX --- */
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: rgba(0,0,0,0);
-  backdrop-filter: blur(0px);
-  -webkit-backdrop-filter: blur(0px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.45s var(--ease-out-expo),
-              visibility 0.45s,
-              background 0.45s var(--ease-out-expo),
-              backdrop-filter 0.45s var(--ease-out-expo);
-}
-
-.lightbox.active {
-  background: rgba(0,0,0,0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.lightbox img {
-  max-width: 90vw;
-  max-height: 90vh;
-  border-radius: var(--radius-sm);
-  object-fit: contain;
-  cursor: default;
-  transform: scale(0.3);
-  opacity: 0;
-  transition: transform 0.55s cubic-bezier(0.19, 1, 0.22, 1),
-              opacity 0.35s var(--ease-out-quart);
-}
-
-.lightbox.active img {
-  transform: scale(1);
-  opacity: 1;
-}
-
-/* Closing state — scale down smoothly */
-.lightbox.closing img {
-  transform: scale(0.3);
-  opacity: 0;
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 24px;
-  right: 32px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.3);
-  background: transparent;
-  color: #fff;
-  font-size: 20px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s ease, opacity 0.35s var(--ease-out-quart);
-  opacity: 0;
-}
-
-.lightbox.active .lightbox-close {
-  opacity: 1;
-  transition-delay: 0.25s;
-}
-
-.lightbox-close:hover { background: rgba(255,255,255,0.1); }
-
-/* --- RESPONSIVE --- */
-@media (max-width: 1024px) {
-  .leica-grid { grid-template-columns: repeat(2, 1fr); }
-
-  .hero-display { font-size: 64px; letter-spacing: -1.28px; }
-  .hero-headline .chinese-name { font-size: 56px; }
-  .hero-headline .english-sub { font-size: 32px; }
-
-  .section-heading { font-size: 36px; letter-spacing: -0.36px; }
-  .card-heading { font-size: 28px; }
-
-  .hero-media { grid-template-columns: 1fr; gap: 16px; }
-  .hero-card:last-child { display: none; }
-
-  .bio-grid { grid-template-columns: 1fr; gap: 40px; }
-  .bio-image-card { aspect-ratio: 3 / 4; }
-  .feature-band-inner { grid-template-columns: 1fr; gap: 48px; }
-
-  .gallery-grid { grid-template-columns: repeat(3, 1fr); max-width: 100%; }
-  .gallery-item.featured { grid-column: span 2; }
-
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
-
-  .gallery-header { flex-direction: column; align-items: flex-start; gap: 16px; }
-}
-
-@media (max-width: 640px) {
-  .leica-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .leica-strip { margin-top: 40px; padding-top: 32px; }
-
-  .container { padding: 0 16px; }
-  .nav-inner { padding: 0 16px; }
-  .nav-links { display: none; }
-
-  .hero > .container { padding-top: 64px; padding-bottom: 32px; }
-  .hero-headline .chinese-name { font-size: 40px; }
-  .hero-headline .english-sub { font-size: 24px; letter-spacing: -0.48px; }
-  .hero-subtitle { font-size: 16px; }
-  .hero-cta-row { flex-direction: column; gap: 16px; }
-
-  .section-heading { font-size: 28px; }
-  .card-heading { font-size: 24px; }
-
-  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 100%; }
-  .gallery-item.featured { grid-column: span 2; }
-
-  .bio-stats { gap: 24px; }
-  .bio-stat-number { font-size: 36px; }
-
-  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
-  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10171d">
+  <title>诚汆黎予·黎睿宸</title>
+  <meta name="description" content="我是黎睿宸，也叫诚汆黎予。这里放我做的小工具、画面、随笔，还有路上遇到的日常。">
+  <meta property="og:title" content="诚汆黎予·黎睿宸">
+  <meta property="og:description" content="我最近在折腾什么？来逛逛我的个人主页。">
+  <meta property="og:image" content="https://hogolic.github.io/assets/works/prelude.webp">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" href="assets/works/prelude.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="orbit.css">
+  <script defer src="works.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="orbit.js"></script>
 </head>
 <body>
-
-<!-- Background Music -->
-<audio id="bgMusic" src="yinpin/music.mp3" autoplay loop preload="auto"></audio>
-
-<!-- Audio Toggle Button -->
-<button class="audio-toggle" id="audioToggle" title="音乐 开/关" aria-label="音乐开关">
-  <span class="audio-icon-on">♪</span>
-  <span class="audio-icon-off" style="display:none;">♪</span>
-</button>
-
-<!-- Navigation -->
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="#" class="nav-logo">诚汆黎予.</a>
-    <ul class="nav-links">
-      <li><a href="#gallery">作品集</a></li>
-      <li><a href="#about">关于我</a></li>
-      <li><a href="#contact">联系方式</a></li>
-    </ul>
-  </div>
-</nav>
-
-<!-- Hero Section -->
-<section class="hero">
-  <!-- Video Background -->
-  <div class="hero-video-wrapper">
-    <video class="hero-video" src="shipin/jiepai.mp4" autoplay muted loop playsinline preload="auto"></video>
-    <div class="hero-video-overlay"></div>
-  </div>
-  <div class="container">
-    <span class="hero-tag mono-label hero-animate" style="animation-delay:0.05s">Photography Portfolio</span>
-    <div class="hero-headline">
-      <span class="chinese-name hero-animate" style="animation-delay:0.12s">诚汆黎予</span>
-      <span class="english-sub hero-animate" style="animation-delay:0.20s">Light &amp; Shadow</span>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="right" viewBox="0 0 24 24"><path d="M2 12h19m-7.5-7.5L21 12l-7.5 7.5"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M3 15h6v6m12-6h-6v6"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></symbol>
+    <symbol id="ring" viewBox="0 0 32 24"><ellipse cx="16" cy="12" rx="14.5" ry="6" transform="rotate(-20 16 12)"/><circle cx="16" cy="12" r="3"/><circle cx="28" cy="5" r="1.8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C13 9 15 11 24 12 15 13 13 15 12 24 11 15 9 13 0 12 9 11 11 9 12 0"/></symbol>
+  </svg>
+  <a class="skip" href="#updates">跳至折腾记录</a>
+  <header class="mast" id="mast">
+    <a class="wordmark" href="#home">
+      <img src="assets/mark.svg" width="39" height="39" alt="">
+      <span>诚汆黎予·黎睿宸</span>
+    </a>
+    <nav class="navigation" id="navigation" aria-label="主导航">
+      <a href="#home" aria-current="location">首页</a>
+      <a href="#updates">折腾记录</a>
+      <a href="#gallery">图集</a>
+      <button class="enter-orbit" aria-haspopup="dialog">环形画廊</button>
+      <a href="#about">关于我</a>
+      <a href="#contact" class="mobile-contact">联系我 <svg class="icon"><use href="#out"/></svg></a>
+    </nav>
+    <div class="utilities">
+      <a class="contact-link" href="#contact">联系我 <svg class="icon"><use href="#out"/></svg></a>
+      <button class="fullscreen" type="button" aria-label="进入全屏" title="进入全屏" hidden><svg class="icon"><use href="#expand"/></svg></button>
+      <button type="button" class="menu" aria-label="打开菜单" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
     </div>
-    <p class="hero-subtitle body-large hero-animate" style="animation-delay:0.28s">
-      执相机为媒介，奔赴每一束值得珍藏的光。<br>
-      捕捉人间细碎美好，定格转瞬即逝的情绪与风景。
-    </p>
-    <div class="hero-cta-row hero-animate" style="animation-delay:0.36s">
-      <a href="#gallery" class="btn-primary">浏览作品集</a>
-      <a href="#about" class="btn-secondary">了解我 →</a>
-    </div>
-  </div>
-</section>
-
-<!-- Bio / About Section -->
-<section class="bio-section" id="about">
-  <div class="container">
-    <div class="bio-grid">
-      <div class="bio-image-card reveal reveal-left" onclick="openLightbox('tupian/optimized/sucai.jpg')">
-        <img src="tupian/optimized/sucai.jpg" alt="黎睿宸的相机">
+  </header>
+  <main>
+    <section class="hero" id="home" aria-label="个人主页">
+      <div class="scene" id="scene">
+        <div class="shot" id="shot">
+          <img class="still" id="cover" src="assets/works/prelude.webp" alt="阳光穿过彩窗，白裙少女在拱顶下拉小提琴" fetchpriority="high" draggable="false">
+        </div>
+        <div class="wash"></div>
+        <canvas id="air" aria-hidden="true"></canvas>
       </div>
-      <div class="bio-content reveal reveal-right">
-        <span class="mono-label">About the Photographer</span>
-        <h2 class="section-heading">光影捕捉师</h2>
-        <p class="bio-quote">
-          "让短暂瞬间，成为永恒艺术。"
-        </p>
-        <p class="body-large">
-          我是黎睿宸，一名热爱光影的摄影创作者。执相机为媒介，奔赴每一束值得珍藏的光。我相信每一帧画面都有自己的情绪，每一次按下快门都是与世界的对话。从城市街角到自然旷野，我捕捉人间细碎美好，定格转瞬即逝的情绪与风景。
-        </p>
-        <div class="bio-stats">
-          <div>
-            <div class="bio-stat-number">6+</div>
-            <div class="bio-stat-label">精选系列</div>
-          </div>
-          <div>
-            <div class="bio-stat-number">∞</div>
-            <div class="bio-stat-label">创作热情</div>
-          </div>
-          <div>
-            <div class="bio-stat-number">1</div>
-            <div class="bio-stat-label">独特视角</div>
-          </div>
+      <div class="caption">
+        <div id="names">
+          <div class="overline" lang="en"><span class="rule"></span>Hello, World</div>
+          <h1 id="title">黎睿宸</h1>
+          <div class="hand" id="hand" lang="en">Li Ruichen</div>
+        </div>
+        <a class="view" id="view" href="#updates">随便逛逛
+          <svg width="44" height="16" viewBox="0 0 44 16" aria-hidden="true"><path d="M0 8.5h42L34 1"/></svg>
+        </a>
+      </div>
+      <a class="scroll" href="#updates" aria-label="向下浏览"><span>SCROLL</span><span class="trail"></span></a>
+      <div class="deck">
+        <div class="pager">
+          <button class="circle prev" type="button" aria-label="上一张精选"><svg class="icon"><use href="#right"/></svg></button>
+          <button class="circle next" type="button" aria-label="下一张精选"><svg class="icon"><use href="#right"/></svg></button>
+          <div class="counter" aria-hidden="true"><span id="number">01</span><span class="meter"><span></span></span><span id="total">06</span></div>
+        </div>
+        <div class="film" id="film" role="group" aria-label="切换首页封面"></div>
+      </div>
+      <noscript><p>请开启 JavaScript 浏览交互内容。<a href="assets/works/prelude.webp">查看《光的序曲》</a></p></noscript>
+    </section>
+
+    <section class="updates" id="updates" aria-labelledby="journal-title">
+      <div class="journal-title">
+        <div class="eyebrow"><svg class="icon"><use href="#star"/></svg> What's New</div>
+        <h2 id="journal-title">折腾记录</h2>
+        <a class="profile" href="https://github.com/hogolic" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon"><use href="#out"/></svg></a>
+      </div>
+      <div id="entries"></div>
+    </section>
+
+    <section id="gallery" class="archive" aria-labelledby="gallery-heading">
+      <div class="archive-head">
+        <div>
+          <div class="eyebrow"><svg class="icon"><use href="#star"/></svg> Gallery</div>
+          <h2 id="gallery-heading">图集<sup id="count"></sup></h2>
+        </div>
+        <nav class="filters" aria-label="图集分类">
+          <a href="#gallery" aria-current="true">全部</a>
+          <a href="#daily">日常</a>
+          <a href="#art">AI 创作</a>
+          <button class="enter-orbit" aria-haspopup="dialog"><svg class="icon"><use href="#ring"/></svg>环形画廊</button>
+        </nav>
+      </div>
+      <div class="gallery" id="works"></div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about-photo">
+        <img src="assets/works/guitar.webp" width="1024" height="576" alt="蓝天和云朵下，长发随风扬起的吉他手" loading="lazy">
+      </div>
+      <div class="bio">
+        <div class="eyebrow"><svg class="icon"><use href="#star"/></svg> About Me</div>
+        <h2 id="about-title">我是黎睿宸<span>。</span></h2>
+        <p>网上也叫诚汆黎予。喜欢折腾，想到什么就动手试试。有时是写个自己用得上的小工具，有时是为了脑海里的一束光，跑去训练一套 LoRA。</p>
+        <p>这里没定主题。做出来的东西、踩过的坑，还有出门碰上的好天气，都往这儿放。</p>
+        <div class="signature" lang="en">Li Ruichen</div>
+        <div class="connect" id="contact">
+          <h3>联系我</h3>
+          <a href="mailto:18388625514@163.com">18388625514@163.com <svg class="icon"><use href="#out"/></svg></a>
+          <a href="tel:18388625514">183 8862 5514 <svg class="icon"><use href="#out"/></svg></a>
         </div>
       </div>
-    </div>
+    </section>
+  </main>
+  <footer>
+    <span>© 2026 诚汆黎予·黎睿宸</span>
+    <a href="#home">回到顶部 <svg class="icon"><use href="#right"/></svg></a>
+  </footer>
 
-    <!-- Leica-style humanistic photo strip -->
-    <div class="leica-strip">
-      <span class="mono-label reveal reveal-fade" style="color:var(--color-coral);margin-bottom:20px;display:block;">Leica · 人文视角</span>
-      <div class="leica-grid">
-        <div class="leica-card reveal reveal-scale delay-1" onclick="openLightbox(this.querySelector('img').src)">
-          <img src="https://images.unsplash.com/photo-1763059070323-4b88ebefdb91?w=600&q=80" alt="Street photographer at work" loading="lazy">
-          <div class="leica-card-label caption">街头摄影师 · NYC</div>
-        </div>
-        <div class="leica-card reveal reveal-scale delay-3" onclick="openLightbox(this.querySelector('img').src)">
-          <img src="https://images.unsplash.com/photo-1778767253433-332573f67091?w=600&q=80" alt="Walking through dark street" loading="lazy">
-          <div class="leica-card-label caption">暗巷独行 · 大阪</div>
-        </div>
-        <div class="leica-card reveal reveal-scale delay-5" onclick="openLightbox(this.querySelector('img').src)">
-          <img src="https://images.unsplash.com/photo-1760662720282-eb2031a68eb2?w=600&q=80" alt="Lone figure on city street" loading="lazy">
-          <div class="leica-card-label caption">城市孤影 · 多伦多</div>
-        </div>
-        <div class="leica-card reveal reveal-scale delay-7" onclick="openLightbox(this.querySelector('img').src)">
-          <img src="https://images.unsplash.com/photo-1773905377222-23fd1e271922?w=600&q=80" alt="Two people walking away" loading="lazy">
-          <div class="leica-card-label caption">同行之人 · 都柏林</div>
-        </div>
+  <dialog id="orbit" aria-label="环形画廊">
+    <div class="glow"></div>
+    <div class="viewer-bar">
+      <div class="orbit-label"><svg class="icon"><use href="#ring"/></svg>环形画廊<span id="scope"></span></div>
+      <div class="viewer-tools">
+        <button class="fullscreen" type="button" aria-label="进入全屏" title="进入全屏" hidden><svg class="icon"><use href="#expand"/></svg></button>
+        <button type="button" class="close" aria-label="退出环形画廊" autofocus><svg class="icon"><use href="#cross"/></svg></button>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- Gallery Section -->
-<section class="gallery-section" id="gallery">
-  <div class="container">
-    <div class="gallery-header">
-      <div class="reveal reveal-fade">
-        <span class="mono-label">Selected Works</span>
-        <h2 class="section-heading">作品集</h2>
-      </div>
-      <div class="gallery-filters" id="galleryFilters">
-        <!-- Dynamically rendered from GALLERY_DATA categories -->
+    <div id="carousel" aria-label="拖动切换作品，点击放大" role="group"></div>
+    <div class="orbit-readout" aria-live="polite" aria-atomic="true">
+      <h2 id="orbit-name"></h2>
+      <div id="orbit-info"></div>
+    </div>
+    <div class="orbit-controls">
+      <button class="circle prev" type="button" aria-label="向左转"><svg class="icon"><use href="#right"/></svg></button>
+      <span id="orbit-count"></span>
+      <button class="circle next" type="button" aria-label="向右转"><svg class="icon"><use href="#right"/></svg></button>
+    </div>
+    <div class="orbit-help"><span></span>拖动切换 · 点击放大<span></span></div>
+  </dialog>
+  <dialog id="viewer" aria-label="作品大图">
+    <div class="viewer-bar">
+      <div class="position" id="position"></div>
+      <div class="viewer-tools">
+        <button class="fullscreen" type="button" aria-label="进入全屏" title="进入全屏" hidden><svg class="icon"><use href="#expand"/></svg></button>
+        <button type="button" class="close" aria-label="关闭大图" autofocus><svg class="icon"><use href="#cross"/></svg></button>
       </div>
     </div>
-    <div class="gallery-grid" id="galleryGrid">
-      <!-- Dynamically rendered from GALLERY_DATA — see <script> below -->
+    <div class="stage" id="stage"></div>
+    <button class="circle prev" type="button" aria-label="上一幅作品"><svg class="icon"><use href="#right"/></svg></button>
+    <button class="circle next" type="button" aria-label="下一幅作品"><svg class="icon"><use href="#right"/></svg></button>
+    <div class="legend" aria-live="polite" aria-atomic="true">
+      <h2 id="work-title"></h2>
+      <p id="work-medium"></p>
     </div>
-  </div>
-</section>
-
-<!-- Feature Band — deep green -->
-<section class="feature-band" id="contact">
-  <div class="container">
-    <div class="feature-band-inner">
-      <div class="feature-band-content reveal reveal-left">
-        <span class="mono-label">Get in Touch</span>
-        <h2 class="section-heading">用镜头<br>讲述你的故事</h2>
-        <p class="body-large">
-          每一束光都有它的方向，每一个故事都值得被记录。
-          如果你也热爱光影，或希望为特别的时刻留下永恒的影像，
-          欢迎与我联系。
-        </p>
-        <div class="contact-detail" style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px;">
-            <span style="color:rgba(255,255,255,0.7);font-size:16px;">📞 18388625514</span>
-            <span style="color:rgba(255,255,255,0.7);font-size:16px;">✉️ 18388625514@163.com</span>
-          </div>
-          <a href="mailto:18388625514@163.com" class="btn-primary" style="background: var(--color-on-dark); color: var(--color-deep-green);">
-            联系我 →
-          </a>
-      </div>
-      <div class="feature-band-media reveal reveal-scale delay-3" onclick="openLightbox('tupian/optimized/1_4.jpg')" style="cursor:pointer;">
-        <img src="tupian/optimized/1_4.jpg" alt="摄影作品" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Footer -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer-grid reveal reveal-fade">
-      <div class="footer-brand">
-        <span class="nav-logo">诚汆黎予.</span>
-        <p class="body-text">
-          光影捕捉师 · 用镜头定格永恒
-        </p>
-      </div>
-      <div class="footer-col">
-        <h4>导航</h4>
-        <ul>
-          <li><a href="#gallery">作品集</a></li>
-          <li><a href="#about">关于我</a></li>
-          <li><a href="#contact">联系方式</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>系列</h4>
-        <ul>
-          <li><a href="#gallery">风光摄影</a></li>
-          <li><a href="#gallery">城市街拍</a></li>
-          <li><a href="#gallery">情绪人像</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>联系</h4>
-        <ul>
-          <li><a href="tel:18388625514">📞 18388625514</a></li>
-          <li><a href="mailto:18388625514@163.com">✉️ 18388625514@163.com</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span class="caption">© 2026 黎睿宸 · 光影捕捉师. All rights reserved.</span>
-      <span class="caption">Designed with Cohere Design System</span>
-    </div>
-  </div>
-</footer>
-
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
-  <img src="" alt="作品大图" id="lightbox-img" onclick="event.stopPropagation()">
-</div>
-
-<script>
-// ============================================================
-// EXTENSIBLE GALLERY — add images here
-// ============================================================
-// To add a new image: copy one entry below and fill in the fields.
-//   src      → file path relative to this HTML file
-//   title    → short description shown on hover
-//   category → "风光" / "街拍" / "人像" (or add new ones)
-//   featured → true for the large hero card (only one at a time)
-// Then drop the image file into the tupian/ folder.
-// ============================================================
-
-var GALLERY_DATA = [
-  {
-    src: 'tupian/optimized/1_1.jpg',
-    title: 'Featured Work',
-    category: '风光',
-    featured: true
-  },
-  {
-    src: 'tupian/optimized/1_2.jpg',
-    title: '城市光影',
-    category: '街拍',
-    featured: false
-  },
-  {
-    src: 'tupian/optimized/1_3.jpg',
-    title: '自然呼吸',
-    category: '风光',
-    featured: false
-  },
-  {
-    src: 'tupian/optimized/1_4.jpg',
-    title: '街角故事',
-    category: '街拍',
-    featured: false
-  },
-  {
-    src: 'tupian/optimized/1_5.jpg',
-    title: '暮色时分',
-    category: '风光',
-    featured: false
-  },
-  {
-    src: 'tupian/optimized/1_6.jpg',
-    title: '人间烟火',
-    category: '街拍',
-    featured: false
-  },
-  // --- 新增图片 (tupian/xin/) ---
-  {
-    src: 'tupian/optimized/xin_2_1.jpg',
-    title: '光影交错',
-    category: '街拍',
-    featured: false
-  },
-  {
-    src: 'tupian/optimized/xin_2_2.jpg',
-    title: '城市脉搏',
-    category: '街拍',
-    featured: false
-  },
-  {
-    src: 'tupian/optimized/xin_2_3.jpg',
-    title: '静默时刻',
-    category: '风光',
-    featured: false
-  },
-  {
-    src: 'tupian/optimized/xin_2_4.jpg',
-    title: '人间一瞬',
-    category: '街拍',
-    featured: false
-  },
-  {
-    src: 'tupian/optimized/xin_2_5.jpg',
-    title: '暮光之诗',
-    category: '风光',
-    featured: false
-  }
-  // ↓↓↓ 在此处添加新图片 ↓↓↓
-  // ,{
-  //   src: 'tupian/optimized/your-new-photo.jpg',
-  //   title: '你的作品标题',
-  //   category: '风光',
-  //   featured: false
-  // }
-];
-
-// ============================================================
-// Render gallery from data (edit GALLERY_DATA above, not below)
-// ============================================================
-
-function renderGallery(category) {
-  var grid = document.getElementById('galleryGrid');
-  var filtered = category === '全部'
-    ? GALLERY_DATA
-    : GALLERY_DATA.filter(function(img) { return img.category === category; });
-
-  grid.innerHTML = filtered.map(function(img) {
-    var featuredClass = img.featured ? ' featured' : '';
-    return '<div class="gallery-item' + featuredClass + '" onclick="openLightbox(\'' + img.src + '\')">' +
-      '<img src="' + img.src + '" alt="' + img.title + '" loading="lazy">' +
-      '<div class="gallery-item-overlay">' +
-        '<span class="caption">' + img.title + '</span>' +
-      '</div>' +
-    '</div>';
-  }).join('');
-
-  // Refresh GSAP animations for new items
-  setTimeout(refreshGSAP, 100);
-}
-
-// ============================================================
-// Lightbox
-// ============================================================
-
-function openLightbox(src) {
-  var lb = document.getElementById('lightbox');
-  var img = document.getElementById('lightbox-img');
-
-  // If same image, just ensure active
-  if (lb.classList.contains('active') && img.src === src) return;
-
-  img.src = src;
-  // Force reflow so the scale(0.3) → scale(1) transition fires
-  void img.offsetWidth;
-  lb.classList.remove('closing');
-  lb.classList.add('active');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeLightbox() {
-  var lb = document.getElementById('lightbox');
-  lb.classList.add('closing');
-  lb.classList.remove('active');
-  // Wait for transition to finish before fully hiding
-  setTimeout(function() {
-    if (!lb.classList.contains('active')) {
-      lb.classList.remove('closing');
-      document.body.style.overflow = '';
-    }
-  }, 500);
-}
-
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') closeLightbox();
-});
-
-// ============================================================
-// Filter buttons — auto-generated from GALLERY_DATA categories
-// ============================================================
-
-function renderFilters() {
-  var categories = ['全部'];
-  GALLERY_DATA.forEach(function(img) {
-    if (categories.indexOf(img.category) === -1) {
-      categories.push(img.category);
-    }
-  });
-
-  var filterContainer = document.getElementById('galleryFilters');
-  filterContainer.innerHTML = categories.map(function(cat, i) {
-    var activeClass = i === 0 ? ' active' : '';
-    return '<button class="btn-pill-outline' + activeClass + '">' + cat + '</button>';
-  }).join('');
-
-  // Bind click events
-  filterContainer.querySelectorAll('.btn-pill-outline').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      filterContainer.querySelectorAll('.btn-pill-outline').forEach(function(b) {
-        b.classList.remove('active');
-        b.style.background = 'transparent';
-        b.style.color = 'var(--color-primary)';
-      });
-      this.classList.add('active');
-      this.style.background = 'var(--color-primary)';
-      this.style.color = 'var(--color-on-primary)';
-      renderGallery(this.textContent);
-    });
-  });
-}
-
-// ============================================================
-// GSAP + ScrollTrigger — all scroll animations
-// ============================================================
-
-gsap.registerPlugin(ScrollTrigger);
-
-// --- Hero entrance (immediate staggered reveal) ---
-var heroTL = gsap.timeline({ defaults: { ease: 'expo.out', duration: 0.9 } });
-heroTL.from('.hero-tag',       { opacity: 0, y: 20 })
-       .from('.chinese-name',  { opacity: 0, y: 28 }, '-=0.6')
-       .from('.english-sub',   { opacity: 0, y: 20 }, '-=0.55')
-       .from('.hero-subtitle', { opacity: 0, y: 16 }, '-=0.5')
-       .from('.hero-cta-row',  { opacity: 0, y: 12 }, '-=0.45');
-
-// --- Hero video parallax ---
-gsap.to('.hero-video', {
-  y: '10%', ease: 'none',
-  scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1.2 }
-});
-
-// --- Nav scroll — transparent to opaque (scrub) ---
-var nav = document.querySelector('.nav');
-ScrollTrigger.create({
-  trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1,
-  onUpdate: function(self) {
-    var p = self.progress;
-    if (p > 0.02) {
-      nav.classList.add('scrolled');
-      nav.style.background = 'rgba(255,255,255,' + Math.min(p * 3, 0.94) + ')';
-      nav.style.backdropFilter = 'blur(' + Math.min(p * 40, 16) + 'px)';
-    } else {
-      nav.classList.remove('scrolled');
-      nav.style.background = 'rgba(255,255,255,0)';
-      nav.style.backdropFilter = 'blur(0px)';
-    }
-  }
-});
-
-// --- Bio section ---
-gsap.from('.bio-image-card', {
-  scrollTrigger: { trigger: '.bio-image-card', start: 'top 82%', once: true },
-  opacity: 0, x: -60, duration: 1, ease: 'power3.out'
-});
-gsap.from('.bio-content', {
-  scrollTrigger: { trigger: '.bio-content', start: 'top 82%', once: true },
-  opacity: 0, x: 60, duration: 1, ease: 'power3.out'
-});
-
-// --- Bio stats pop ---
-gsap.from('.bio-stat-number', {
-  scrollTrigger: { trigger: '.bio-stats', start: 'top 88%', once: true },
-  opacity: 0, scale: 0.3, duration: 0.7, stagger: 0.1, ease: 'back.out(2)'
-});
-
-// --- Bio card floating loop ---
-gsap.to('.bio-image-card', {
-  y: -10, duration: 3, repeat: -1, yoyo: true, ease: 'sine.inOut'
-});
-
-// --- Leica cards ---
-gsap.from('.leica-card', {
-  scrollTrigger: { trigger: '.leica-grid', start: 'top 85%', once: true },
-  opacity: 0, y: 40, scale: 0.88, duration: 0.7, stagger: 0.1, ease: 'power3.out'
-});
-
-// --- Leica label ---
-gsap.from('.leica-strip .mono-label', {
-  scrollTrigger: { trigger: '.leica-strip', start: 'top 90%', once: true },
-  opacity: 0, y: 16, duration: 0.6, ease: 'power3.out'
-});
-
-// --- Gallery header ---
-gsap.from('.gallery-title-label', {
-  scrollTrigger: { trigger: '.gallery-header', start: 'top 85%', once: true },
-  opacity: 0, y: 24, duration: 0.7, ease: 'power3.out'
-});
-
-// --- Gallery items (re-callable on filter change) ---
-var galleryST = [];
-function animateGallery() {
-  galleryST.forEach(function(st) { st.kill(); });
-  galleryST = [];
-
-  var items = document.querySelectorAll('.gallery-item');
-  if (!items.length) return;
-
-  // Check if gallery is already visible
-  var grid = document.getElementById('galleryGrid');
-  var gridTop = grid.getBoundingClientRect().top;
-  var alreadyVisible = gridTop < window.innerHeight - 100;
-
-  if (alreadyVisible) {
-    // Animate immediately
-    gsap.fromTo(items,
-      { opacity: 0, y: 36, scale: 0.94 },
-      { opacity: 1, y: 0, scale: 1, duration: 0.55, stagger: 0.06, ease: 'expo.out', overwrite: 'auto' }
-    );
-  } else {
-    // Animate on scroll enter
-    gsap.set(items, { opacity: 0, y: 36, scale: 0.94 });
-    var st = ScrollTrigger.create({
-      trigger: '.gallery-grid',
-      start: 'top 88%',
-      once: true,
-      onEnter: function() {
-        gsap.to(items, {
-          opacity: 1, y: 0, scale: 1,
-          duration: 0.55, stagger: 0.06, ease: 'expo.out', overwrite: 'auto'
-        });
-      }
-    });
-    galleryST.push(st);
-  }
-}
-animateGallery();
-
-// --- Feature band ---
-gsap.from('.feature-band-content', {
-  scrollTrigger: { trigger: '.feature-band', start: 'top 78%', once: true },
-  opacity: 0, x: -60, duration: 1, ease: 'power3.out'
-});
-gsap.from('.feature-band-media', {
-  scrollTrigger: { trigger: '.feature-band', start: 'top 78%', once: true },
-  opacity: 0, scale: 0.92, duration: 0.8, ease: 'power3.out'
-});
-
-// --- Feature band image parallax ---
-gsap.to('.feature-band-media img', {
-  y: '-8%', ease: 'none',
-  scrollTrigger: { trigger: '.feature-band', start: 'top bottom', end: 'bottom top', scrub: 1 }
-});
-
-// --- Footer ---
-gsap.from('.footer-grid', {
-  scrollTrigger: { trigger: '.footer', start: 'top 88%', once: true },
-  opacity: 0, y: 40, duration: 0.8, ease: 'power3.out'
-});
-
-// --- Refresh after gallery filter ---
-function refreshGSAP() {
-  ScrollTrigger.refresh();
-  animateGallery();
-}
-
-// ============================================================
-// Audio toggle
-// ============================================================
-
-var audio = document.getElementById('bgMusic');
-var toggle = document.getElementById('audioToggle');
-var isMuted = false;
-
-document.addEventListener('click', function tryPlay() {
-  if (audio.paused) { audio.play().catch(function() {}); }
-}, { once: true });
-
-toggle.addEventListener('click', function(e) {
-  e.stopPropagation();
-  isMuted = !isMuted;
-  if (isMuted) {
-    audio.pause();
-    toggle.classList.add('muted');
-  } else {
-    audio.play().catch(function() {});
-    toggle.classList.remove('muted');
-  }
-});
-
-// ============================================================
-// Initial render
-// ============================================================
-
-renderFilters();
-renderGallery('全部');
-</script>
-
+  </dialog>
 </body>
 </html>
